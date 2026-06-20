@@ -246,13 +246,22 @@ class GameplayScene extends Phaser.Scene {
   }
 
   _layoutGrid(viewW, viewH, bounds) {
-    const padding = Math.min(viewW, viewH) * 0.06;
-    const maxGrid = Math.min(viewW, viewH) - padding * 2;
+    const isPortrait = viewH > viewW;
+    const padding = isPortrait ? viewW * 0.025 : Math.min(viewW, viewH) * 0.045;
+    const maxGrid = isPortrait
+      ? viewW - padding * 2
+      : Math.min(viewW, viewH) - padding * 2;
+
     this.cellSize = Math.floor(maxGrid / this.GRID_COLS);
     const gridPixelW = this.cellSize * this.GRID_COLS;
     const gridPixelH = this.cellSize * this.GRID_ROWS;
     this.originX = bounds.x + (viewW - gridPixelW) / 2;
-    this.originY = bounds.y + (viewH - gridPixelH) / 2 + viewH * 0.04;
+
+    const hudReserve = isPortrait ? Math.max(44, viewH * 0.055) : Math.max(40, viewH * 0.04);
+    const bottomMargin = isPortrait ? viewH * 0.015 : viewH * 0.02;
+    const playAreaHeight = viewH - hudReserve - bottomMargin;
+    this.originY = bounds.y + hudReserve + (playAreaHeight - gridPixelH) / 2;
+
     this.gridPixelW = gridPixelW;
     this.gridPixelH = gridPixelH;
   }
