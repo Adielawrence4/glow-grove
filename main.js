@@ -14,11 +14,19 @@ const config = {
   width: GAME_WIDTH,
   height: GAME_HEIGHT,
   backgroundColor: '#dcedc1',
+  roundPixels: true,
+  render: {
+    antialias: true,
+    pixelArt: false,
+    roundPixels: true,
+    powerPreference: 'high-performance',
+  },
   scale: {
     mode: Phaser.Scale.RESIZE,
     autoCenter: Phaser.Scale.CENTER_BOTH,
     width: GAME_WIDTH,
     height: GAME_HEIGHT,
+    pixelRatio: window.devicePixelRatio,
   },
   physics: {
     default: 'arcade',

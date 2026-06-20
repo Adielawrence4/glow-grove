@@ -41,6 +41,7 @@ class MenuScene extends Phaser.Scene {
   }
 
   _createFloatingFruits(width, height) {
+    const isPortrait = height > width;
     const fruits = [
       { color: 0xff3355, r: 22 }, { color: 0xff8800, r: 24 },
       { color: 0xffdd22, r: 20 }, { color: 0x44cc55, r: 23 },
@@ -49,7 +50,7 @@ class MenuScene extends Phaser.Scene {
 
     fruits.forEach((f, i) => {
       const x = width * (0.12 + i * 0.19);
-      const y = height * 0.7 + (i % 2) * 20;
+      const y = height * (isPortrait ? 0.62 : 0.7) + (i % 2) * 16;
       const circle = this.add.circle(x, y, f.r, f.color, 0.9);
       circle.setStrokeStyle(3, 0xffffff, 0.55);
 
@@ -67,14 +68,19 @@ class MenuScene extends Phaser.Scene {
   }
 
   _createTitle(width, height) {
-    this.add.text(width * 0.5, height * 0.18, 'Juicy Fruit Match', {
+    const isPortrait = height > width;
+    const subtitleY = height * (isPortrait ? 0.13 : 0.18);
+    const titleY = height * (isPortrait ? 0.24 : 0.32);
+    const taglineY = height * (isPortrait ? 0.35 : 0.44);
+
+    this.add.text(width * 0.5, subtitleY, 'Juicy Fruit Match', {
       fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
       fontSize: `${Math.max(14, width * 0.022)}px`,
       color: '#2d6a4f',
       fontStyle: 'italic',
     }).setOrigin(0.5);
 
-    this.titleText = this.add.text(width * 0.5, height * 0.32, 'Glow Grove', {
+    this.titleText = this.add.text(width * 0.5, titleY, 'Glow Grove', {
       fontFamily: '"Impact", "Arial Black", sans-serif',
       fontSize: `${Math.max(46, width * 0.095)}px`,
       color: '#f77f00',
@@ -83,7 +89,7 @@ class MenuScene extends Phaser.Scene {
       shadow: { offsetX: 2, offsetY: 4, color: '#d62828', blur: 10, fill: true },
     }).setOrigin(0.5);
 
-    this.add.text(width * 0.5, height * 0.44, 'Swap · Match · Cascade!', {
+    this.add.text(width * 0.5, taglineY, 'Swap · Match · Cascade!', {
       fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
       fontSize: `${Math.max(14, width * 0.024)}px`,
       color: '#40916c',
@@ -91,10 +97,11 @@ class MenuScene extends Phaser.Scene {
   }
 
   _createStartButton(width, height) {
+    const isPortrait = height > width;
     const btnW = Math.min(280, width * 0.55);
     const btnH = Math.min(56, height * 0.09);
     const btnX = width * 0.5;
-    const btnY = height * 0.62;
+    const btnY = height * (isPortrait ? 0.5 : 0.62);
 
     const btnBg = this.add.graphics();
     const drawBtn = (hover = false) => {
